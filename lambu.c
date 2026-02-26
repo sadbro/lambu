@@ -334,8 +334,39 @@ avibyakti* khandan(koshakar* k){
 }
 
 char jagah[1024];
+typedef enum {
+    NathiGananaGalti = -1,
+    Sathik = 0,
+    LekhaniGalti = 1,
+    AndruniGalti = 2
+} truti_sankhya_mela;
 
-int main(){
+int pariganak(const char* filepath) {
+    if(length_of_string(filepath) < 5){
+        fprintf(stderr, "Natthi ka prarup <naam>.lam hota hai\n");
+        return NathiGananaGalti;
+    }
+    FILE* f = fopen(filepath, "r");
+    if(!f){
+        fprintf(stderr, "Nathi `%s` parha nhi gya", filepath);
+        return NathiGananaGalti;
+    }
+    char buffer[512] = {0};
+    while(fscanf(f, "%511s", buffer) == 1){
+        koshakar k = {
+            .samagri = buffer,
+            .sankhya = length_of_string(buffer)
+        };
+        avibyakti* avb = khandan(&k);
+        if(!avb) continue;
+        baandho(avb);
+        purn_mulyankan(avb);
+    };
+    fclose(f);
+    return Sathik;
+}
+
+void parasparik_niyantran(){
     for(;;){
         printf("lambu> ");
         fflush(stdout);
@@ -350,5 +381,43 @@ int main(){
         baandho(avb);
         purn_mulyankan(avb);
     }
-    return 0;
+}
+
+avibyakti* nathibyakti(const char* nathi){
+    if(length_of_string(nathi) < 5){
+        fprintf(stderr, "Natthi ka prarup <naam>.lam hota hai\n");
+        return NULL;
+    }
+    FILE* f = fopen(nathi, "r");
+    if(!f){
+        fprintf(stderr, "Nathi `%s` parha nhi gya", nathi);
+        return NULL;
+    }
+    char buffer[512] = {0};
+    avibyakti* avb;
+    while(fscanf(f, "%511s", buffer) == 1){
+        koshakar k = {
+                .samagri = buffer,
+                .sankhya = length_of_string(buffer)
+        };
+        avb = khandan(&k);
+        if(!avb) continue;
+        baandho(avb);
+    };
+    fclose(f);
+    return avb;
+}
+
+int main(){
+    const char* satyata = "..\\satya.lam";
+    const char* mithyata = "..\\mithya.lam";
+    purn_chaapo(nathibyakti(satyata));
+    purn_chaapo(nathibyakti(mithyata));
+    avibyakti* satya = mulyankan(nathibyakti(satyata));
+    avibyakti* mithya = mulyankan(nathibyakti(mithyata));
+    avibyakti* x = asthiriy("x");
+    avibyakti* y = asthiriy("y");
+    avibyakti* uttar = aavediniy( aavediniy(satya, x), y);
+    purn_mulyankan(uttar);
+    return 1;
 }
