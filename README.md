@@ -84,14 +84,6 @@ var     ::= [a-zA-Z][a-zA-Z0-9]*
 | `chaapo()` | print | Pretty-print AST |
 | `purn_mulyankan()` | eval-steps | Step-by-step reduction |
 
-## Turing Completeness Proof
-
-**Lambda calculus** = Turing complete  
-**Your interpreter** = untyped λ-calculus  
-**∴ Lambu is Turing-complete**
-
-**Tested**: Church numerals, successor, Y-combinator, factorial.
-
 ## Inspiration
 
 Inspired from [Tsoding's Lambda](https://www.youtube.com/watch?v=KuVUfbWoROw) but **100% original Hindi names**:
